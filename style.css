@@ -1,0 +1,143 @@
+/* ========== تنسيقات NEMO SHOP ========== */
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+@keyframes pulse-dot {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.6;
+    }
+}
+.red-update-dot {
+    animation: pulse-dot 1.5s infinite ease-in-out;
+}
+
+/* ========== نظام إشعارات التوست المنبثق ========== */
+#toastContainer {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.toast-item {
+    min-width: 280px;
+    max-width: 420px;
+    background: #fff;
+    border-right: 4px solid #7c3aed;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.dark .toast-item {
+    background: #1f2937;
+    color: #f3f4f6;
+    border-right-color: #a78bfa;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.toast-item.removing {
+    opacity: 0;
+    transform: translateX(120%);
+}
+.toast-item .toast-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+.toast-item .toast-close {
+    margin-right: auto;
+    color: #9ca3af;
+    cursor: pointer;
+    font-size: 16px;
+    transition: color 0.2s;
+}
+.toast-item .toast-close:hover {
+    color: #ef4444;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(120%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* قائمة الإشعارات المنسدلة */
+.notifications-dropdown {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 320px;
+    max-height: 360px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    padding: 8px;
+    z-index: 50;
+}
+.dark .notifications-dropdown {
+    background: #1f2937;
+    border-color: #374151;
+}
+.notifications-dropdown .notif-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.notifications-dropdown .notif-item:hover {
+    background: #f3f4f6;
+}
+.dark .notifications-dropdown .notif-item {
+    color: #e5e7eb;
+}
+.dark .notifications-dropdown .notif-item:hover {
+    background: #374151;
+}
+.notifications-dropdown .notif-item.unread {
+    background: #ede9fe;
+    color: #5b21b6;
+}
+.dark .notifications-dropdown .notif-item.unread {
+    background: #312e81;
+    color: #c4b5fd;
+}
+.notifications-dropdown .notif-empty {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 12px;
+    padding: 16px;
+}
